@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>b
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Generator - Intelligent Code Solutions</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar d-flex flex-column">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-robot"></i> AI Code Gen</h4>
+                </div>
+                
+                <div class="sidebar-content">
+                    <button class="btn btn-primary w-100 mb-3" id="newChatBtn">
+                        <i class="fas fa-plus"></i> New Chat
+                    </button>
+                    
+                    <h6 class="text-muted mb-3">Chat History</h6>
+                    <div id="historyList" class="history-list">
+                        <!-- History items will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="darkModeToggle">
+                        <label class="form-check-label" for="darkModeToggle">
+                            <i class="fas fa-moon"></i> Dark Mode
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="chat-container">
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="welcome-message text-center">
+                            <i class="fas fa-code fa-3x mb-3"></i>
+                            <h2>AI Code Generator</h2>
+                            <p>Enter your coding problem and get both brute force and optimized solutions</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="input-area">
+                        <div class="card">
+                            <div class="card-body">
+                                <textarea id="promptInput" class="form-control" rows="3" 
+                                    placeholder="Describe your coding problem..."></textarea>
+                                <div class="row mt-3">
+                                    <div class="col-md-4">
+                                        <select id="languageSelect" class="form-select">
+                                            <option value="Java">Java</option>
+                                            <option value="Python">Python</option>
+                                            <option value="C++">C++</option>
+                                            <option value="JavaScript">JavaScript</option>
+                                            <option value="Go">Go</option>
+                                            <option value="Rust">Rust</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <button id="generateBtn" class="btn btn-primary w-100">
+                                            <i class="fas fa-code"></i> Generate Solution
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Spinner Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Generating your code solutions...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Code Comparison Modal -->
+    <div class="modal fade" id="comparisonModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Code Comparison: Brute Force vs Optimized</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Brute Force Approach</h6>
+                            <pre><code id="compareBruteForce" class="language-javascript"></code></pre>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Optimized Approach</h6>
+                            <pre><code id="compareOptimized" class="language-javascript"></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+</body>
+</html>
